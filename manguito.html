@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador del Manguito Rotador</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="main-wrapper">
+        <a href="index.html" class="btn-back">← Volver al inicio</a>
+
+        <header>
+            <h1>Explorador del Manguito Rotador</h1>
+            <p>Selecciona un músculo en el esquema para conocer su ubicación y función.</p>
+        </header>
+
+        <section class="explorador">
+            <div class="explorador-intro">
+                <h2>Cuatro músculos, dos vistas</h2>
+                <p>
+                    Elige una zona del dibujo. La ficha mostrará una descripción breve
+                    del músculo seleccionado.
+                </p>
+            </div>
+
+            <div class="explorador-layout">
+                <div class="anatomia-panel">
+                    <div class="anatomia-vistas">
+
+                        <figure class="vista">
+                            <figcaption>Vista posterior</figcaption>
+
+                            <svg viewBox="0 0 320 260"
+                                 role="group"
+                                 aria-label="Esquema posterior del hombro">
+
+                                <!-- Escápula y húmero, en forma esquemática -->
+                                <path class="hueso"
+                                      d="M92 45 Q145 25 207 48 L225 116 L183 204 Q134 219 85 184 L68 111 Z"/>
+                                <path class="espina-escapula"
+                                      d="M76 111 Q145 93 218 109"/>
+                                <path class="hueso"
+                                      d="M218 82 Q246 72 258 92 L251 132 L266 219 L238 224 L224 137 Q204 122 205 103 Z"/>
+
+                                <!-- Supraespinoso -->
+                                <g class="musculo" data-muscle="supraespinoso"
+                                   role="button" tabindex="0" aria-pressed="false"
+                                   aria-label="Seleccionar supraespinoso">
+                                    <path class="musculo-forma"
+                                          d="M91 51 Q145 35 204 55 L211 91 Q145 87 78 106 Z"/>
+                                    <text x="123" y="73">1</text>
+                                </g>
+
+                                <!-- Infraespinoso -->
+                                <g class="musculo" data-muscle="infraespinoso"
+                                   role="button" tabindex="0" aria-pressed="false"
+                                   aria-label="Seleccionar infraespinoso">
+                                    <path class="musculo-forma"
+                                          d="M79 116 Q144 101 215 117 L190 181 Q142 201 91 177 Z"/>
+                                    <text x="133" y="153">2</text>
+                                </g>
+
+                                <!-- Redondo menor -->
+                                <g class="musculo" data-muscle="redondo-menor"
+                                   role="button" tabindex="0" aria-pressed="false"
+                                   aria-label="Seleccionar redondo menor">
+                                    <path class="musculo-forma"
+                                          d="M91 181 Q143 198 190 184 L215 164 L224 181 Q192 207 164 215 L112 202 Z"/>
+                                    <text x="177" y="199">3</text>
+                                </g>
+                            </svg>
+
+                            <div class="leyenda">
+                                <span>1 Supraespinoso</span>
+                                <span>2 Infraespinoso</span>
+                                <span>3 Redondo menor</span>
+                            </div>
+                        </figure>
+
+                        <figure class="vista">
+                            <figcaption>Vista anterior</figcaption>
+
+                            <svg viewBox="0 0 320 260"
+                                 role="group"
+                                 aria-label="Esquema anterior del hombro">
+
+                                <!-- Escápula y húmero, en forma esquemática -->
+                                <path class="hueso"
+                                      d="M92 46 Q147 26 207 49 L225 116 L183 204 Q134 219 85 184 L68 111 Z"/>
+                                <path class="hueso"
+                                      d="M218 82 Q246 72 258 92 L251 132 L266 219 L238 224 L224 137 Q204 122 205 103 Z"/>
+
+                                <!-- Subescapular -->
+                                <g class="musculo" data-muscle="subescapular"
+                                   role="button" tabindex="0" aria-pressed="false"
+                                   aria-label="Seleccionar subescapular">
+                                    <path class="musculo-forma"
+                                          d="M101 61 Q146 45 197 62 L212 112 L181 185 Q141 197 101 174 L82 112 Z"/>
+                                    <text x="137" y="126">4</text>
+                                </g>
+                            </svg>
+
+                            <div class="leyenda">
+                                <span>4 Subescapular</span>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <p class="nota-esquema">
+                        Esquema didáctico simplificado; las formas y proporciones no están a escala.
+                    </p>
+                </div>
+
+                <aside class="ficha-musculo" aria-live="polite">
+                    <span class="ficha-etiqueta">Músculo seleccionado</span>
+                    <h2 id="nombre-musculo">Explora el esquema</h2>
+                    <p id="ubicacion-musculo">
+                        Haz clic o usa el teclado para seleccionar uno de los cuatro músculos.
+                    </p>
+
+                    <h3>Función principal</h3>
+                    <p id="funcion-musculo">
+                        Aquí aparecerá información sobre el músculo que selecciones.
+                    </p>
+
+                    <p class="ayuda-teclado">
+                        También puedes seleccionar una zona con Tab y activarla con Enter o Espacio.
+                    </p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const informacionMusculos = {
+            supraespinoso: {
+                nombre: "Supraespinoso",
+                ubicacion: "Se ubica por encima de la espina de la escápula.",
+                funcion: "Participa en la elevación del brazo y ayuda a estabilizar la cabeza del húmero."
+            },
+            infraespinoso: {
+                nombre: "Infraespinoso",
+                ubicacion: "Ocupa gran parte de la superficie posterior de la escápula, bajo su espina.",
+                funcion: "Participa principalmente en la rotación externa del brazo y contribuye a estabilizar el hombro."
+            },
+            "redondo-menor": {
+                nombre: "Redondo menor",
+                ubicacion: "Se encuentra en la zona posterior e inferior de la escápula.",
+                funcion: "Ayuda en la rotación externa del brazo y en la estabilidad de la articulación del hombro."
+            },
+            subescapular: {
+                nombre: "Subescapular",
+                ubicacion: "Se encuentra en la cara anterior de la escápula, orientada hacia las costillas.",
+                funcion: "Participa principalmente en la rotación interna del brazo y ayuda a estabilizar el hombro."
+            }
+        };
+
+        const zonas = document.querySelectorAll(".musculo");
+
+        function seleccionarMusculo(zona) {
+            const musculo = informacionMusculos[zona.dataset.muscle];
+
+            if (!musculo) return;
+
+            zonas.forEach((elemento) => {
+                const seleccionado = elemento === zona;
+                elemento.classList.toggle("seleccionado", seleccionado);
+                elemento.setAttribute("aria-pressed", seleccionado);
+            });
+
+            document.getElementById("nombre-musculo").textContent = musculo.nombre;
+            document.getElementById("ubicacion-musculo").textContent = musculo.ubicacion;
+            document.getElementById("funcion-musculo").textContent = musculo.funcion;
+        }
+
+        zonas.forEach((zona) => {
+            zona.addEventListener("click", () => seleccionarMusculo(zona));
+
+            zona.addEventListener("keydown", (evento) => {
+                if (evento.key === "Enter" || evento.key === " ") {
+                    evento.preventDefault();
+                    seleccionarMusculo(zona);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
